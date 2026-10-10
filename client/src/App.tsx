@@ -45,7 +45,7 @@ function Shell() {
         />
       </Sider>
       <Content className="zhuance-content">
-        {/* 服务/版本切换条：需求/问题单/转测信息页面顶部显示；右侧关联当前服务+版本的验证数据脚本 */}
+        {/* 服务/版本切换条：需求/问题单/转测信息页面顶部显示；验证数据脚本按钮仅需求/问题单页显示 */}
         {itemScoped && (
           <div className="zhuance-service-bar">
             <span className="zhuance-service-label"><ClusterOutlined /> 当前服务</span>
@@ -64,7 +64,8 @@ function Shell() {
               options={releases.map((r) => ({ value: r.id, label: r.name }))}
               notFoundContent="暂无版本，请先到「版本管理」页创建"
             />
-            {current && currentRelease && (
+            {/* 验证数据脚本按钮：仅需求/问题单页右上角显示（转测信息页不需要） */}
+        {['/demands', '/bugs'].includes(pathname) && current && currentRelease && (
               <div style={{ marginLeft: 'auto' }}>
                 <VerificationScriptButton serviceId={current.id} releaseId={currentRelease.id} />
               </div>
